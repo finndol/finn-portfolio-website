@@ -26,7 +26,7 @@ const { render = true, testimonial: t, class: className } = Astro.props;
       />
     )}
     <blockquote class="testimonial-card_quote text-style-main">
-      <p>{t.quote}</p>
+      <p>“{t.quote}”</p>
     </blockquote>
     <figcaption class="testimonial-card_person">
       {t.avatar && (

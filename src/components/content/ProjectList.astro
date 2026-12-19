@@ -1,0 +1,47 @@
+---
+import ProjectCard from "@/components/content/ProjectCard.astro";
+import type { Project } from "@/data/site.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Projects in reading order. Odd items fill the left column, even items the right. */
+  projects: Project[];
+  /** Heading level for each card. */
+  headingTag?: "h2" | "h3";
+}
+
+const { render = true, projects, headingTag = "h3" } = Astro.props;
+const left = projects.filter((_, i) => i % 2 === 0);
+const right = projects.filter((_, i) => i % 2 === 1);
+---
+
+{render && projects.length > 0 && (
+  <div class="project-list_wrap">
+    <div class="project-list_column">
+      {left.map((project) => <ProjectCard project={project} headingTag={headingTag} />)}
+    </div>
+    <div class="project-list_column">
+      {right.map((project) => <ProjectCard project={project} headingTag={headingTag} />)}
+    </div>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .project-list_wrap {
+      width: 100%;
+      display: grid;
+      gap: var(--space-7) var(--site-gutter);
+      @media (width >= 48rem) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .project-list_column {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-7);
+    }
+  }
+</style>

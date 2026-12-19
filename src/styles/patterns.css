@@ -228,6 +228,7 @@
 
 .heading em,
 .text-style-serif {
+  font-size: 1.08em;
   font-family: var(--serif-family);
   font-style: italic;
   font-weight: var(--primary-regular);

@@ -1,0 +1,31 @@
+---
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && <script>import "@/utils/smooth-scroll.ts";</script>}
+
+<style is:global>
+  @layer components {
+    html.lenis,
+    html.lenis body {
+      height: auto;
+    }
+
+    .lenis:not(.lenis-autoToggle).lenis-stopped {
+      overflow: clip;
+    }
+
+    .lenis [data-lenis-prevent] {
+      overscroll-behavior: contain;
+    }
+
+    .lenis.lenis-smooth iframe {
+      pointer-events: none;
+    }
+  }
+</style>

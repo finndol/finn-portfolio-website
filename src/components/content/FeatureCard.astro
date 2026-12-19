@@ -1,0 +1,86 @@
+---
+import Img from "@/components/media/Img.astro";
+import Button from "@/components/Button.astro";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Image source. */
+  image: ImageMetadata;
+  /** Image alt text. */
+  imageAlt?: string;
+  /** Title. The second part is set in italic serif. */
+  title: [string, string];
+  /** Body text. */
+  text: string;
+  /** Link destination. */
+  href: string;
+  /** Hide on small screens. */
+  hideOnMobile?: boolean;
+  class?: string;
+}
+
+const {
+  render = true,
+  image,
+  imageAlt = "",
+  title,
+  text,
+  href,
+  hideOnMobile = false,
+  class: className,
+} = Astro.props;
+---
+
+{render && image && (
+  <article class:list={["feature-card_wrap", hideOnMobile && "hide-mobile", className]}>
+    <Img
+      class="feature-card_image"
+      src={image}
+      alt={imageAlt}
+      variant="constrained"
+      sizes="(width >= 48rem) 50vw, 100vw"
+    />
+    <h3 class="feature-card_title heading text-style-h3">
+      {title[0]} <em>{title[1]}</em>
+    </h3>
+    <p class="feature-card_text text-style-large">{text}</p>
+    <Button href={href}>Watch video</Button>
+  </article>
+)}
+
+<style is:global>
+  @layer components {
+    .feature-card_wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: var(--space-4);
+      &.hide-mobile {
+        display: none;
+        @media (width >= 48rem) {
+          display: flex;
+        }
+      }
+    }
+
+    .feature-card_image {
+      width: 100%;
+      aspect-ratio: 649 / 361;
+      object-fit: cover;
+      border-radius: var(--radius-main);
+      margin-bottom: var(--space-2);
+    }
+
+    .feature-card_title,
+    .feature-card_text {
+      margin: 0;
+    }
+
+    .feature-card_text {
+      max-width: 44ch;
+      color: var(--text-2);
+    }
+  }
+</style>

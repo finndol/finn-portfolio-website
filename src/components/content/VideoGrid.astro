@@ -1,0 +1,56 @@
+---
+import VideoCard from "@/components/content/VideoCard.astro";
+import type { Video } from "@/data/site.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Videos. The first two are shown large. */
+  videos: Video[];
+  /** Show each video's category. */
+  showCategory?: boolean;
+  /** Heading level for each card. */
+  headingTag?: "h2" | "h3";
+}
+
+const { render = true, videos, showCategory = false, headingTag = "h3" } = Astro.props;
+---
+
+{render && videos.length > 0 && (
+  <div class="video-grid_wrap">
+    {videos.map((video, index) => (
+      <VideoCard
+        class={index < 2 ? "video-grid_large" : "video-grid_small"}
+        video={video}
+        showCategory={showCategory}
+        headingTag={headingTag}
+      />
+    ))}
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .video-grid_wrap {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-6) var(--site-gutter);
+      @media (width >= 48rem) {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+      }
+    }
+
+    .video-grid_large {
+      @media (width >= 48rem) {
+        grid-column: span 3;
+      }
+    }
+
+    .video-grid_small {
+      @media (width >= 48rem) {
+        grid-column: span 2;
+      }
+    }
+  }
+</style>

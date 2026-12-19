@@ -39,6 +39,8 @@ export interface Project {
   year: string;
   liveSite: string;
   tools: Tool[];
+  /** Taller cover in the masonry list. */
+  tall?: boolean;
   cover: ImageMetadata;
   heroDesktop: ImageMetadata;
   heroMobile: ImageMetadata;
@@ -69,18 +71,6 @@ export const projects: Project[] = [
     tools: ["figma", "webflow"],
   }),
   project({
-    slug: "styx-urban-investments",
-    title: "STYX Urban Investments",
-    headline: ["STYX Urban", "Investments"],
-    summary:
-      "Modernised the brand and migrated to Webflow—giving STYX control and a standout online presence.",
-    description:
-      "I led a brand refresh and Webflow migration for STYX Urban Investments, giving them a bold new digital presence. The modern site not only helps them stand out visually—it also empowers their team to make updates independently through a fully integrated Webflow CMS.",
-    year: "2024",
-    liveSite: "https://www.styx.city/",
-    tools: ["webflow"],
-  }),
-  project({
     slug: "antler-investors-page",
     title: "Antler Investor's page",
     headline: ["Antler Investors", "Landing Page"],
@@ -91,6 +81,19 @@ export const projects: Project[] = [
     year: "2025",
     liveSite: "https://www.antler.co/investors",
     tools: ["figma", "webflow"],
+    tall: true,
+  }),
+  project({
+    slug: "styx-urban-investments",
+    title: "STYX Urban Investments",
+    headline: ["STYX Urban", "Investments"],
+    summary:
+      "Modernised the brand and migrated to Webflow—giving STYX control and a standout online presence.",
+    description:
+      "I led a brand refresh and Webflow migration for STYX Urban Investments, giving them a bold new digital presence. The modern site not only helps them stand out visually—it also empowers their team to make updates independently through a fully integrated Webflow CMS.",
+    year: "2024",
+    liveSite: "https://www.styx.city/",
+    tools: ["webflow"],
   }),
   project({
     slug: "gold-silver-plans",

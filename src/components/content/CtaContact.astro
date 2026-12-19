@@ -3,6 +3,8 @@ import Form from "@/components/form/Form.astro";
 import Input from "@/components/form/Input.astro";
 import Textarea from "@/components/form/Textarea.astro";
 import Button from "@/components/Button.astro";
+import Img from "@/components/media/Img.astro";
+import photo from "@/assets/images/contact-finn.jpg";
 import { CONTACT_ENDPOINT } from "@/consts.ts";
 
 interface Props {
@@ -17,8 +19,9 @@ const { render = true, headingTag: Tag = "h2" } = Astro.props;
 
 {render && (
   <div class="cta-contact_wrap">
+    <div class="cta-contact_content">
     <Tag class="heading text-style-h2 cta-contact_title">
-      Wanna get in <em>touch?</em>
+      Wanna get in touch?
     </Tag>
     <Form
       name="contact"
@@ -33,8 +36,16 @@ const { render = true, headingTag: Tag = "h2" } = Astro.props;
         <Input label="How did you find me?" name="source" placeholder="LinkedIn, referral from..." variant="text" />
       </div>
       <Textarea label="Message" name="message" placeholder="Write your message here..." required />
-      <Button element="button" type="submit">Submit</Button>
+      <Button element="button" type="submit" class="cta-contact_submit">Submit</Button>
     </Form>
+    </div>
+    <Img
+      class="cta-contact_image"
+      src={photo}
+      alt="Finn working at his laptop"
+      variant="constrained"
+      sizes="50vw"
+    />
   </div>
 )}
 
@@ -42,23 +53,61 @@ const { render = true, headingTag: Tag = "h2" } = Astro.props;
   @layer components {
     .cta-contact_wrap {
       width: 100%;
-      max-width: 44rem;
-      margin-inline: auto;
+      display: grid;
+      gap: var(--site-gutter);
+      align-items: stretch;
+      @media (width >= 64rem) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cta-contact_content {
       display: flex;
       flex-direction: column;
-      gap: var(--space-6);
+      gap: var(--space-5);
     }
 
     .cta-contact_title {
       margin: 0;
-      text-align: center;
     }
 
     .cta-contact_fields {
       display: grid;
-      gap: var(--space-4);
-      @media (width >= 48rem) {
+      gap: var(--space-4) var(--space-3);
+      @media (width >= 30rem) {
         grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .cta-contact_wrap .field-control {
+      background-color: var(--light-200);
+      color: var(--dark-900);
+      @media (hover: hover) {
+        &:hover:not(:disabled) {
+          background-color: var(--light-300);
+        }
+      }
+    }
+
+    .cta-contact_submit {
+      width: 100%;
+      --button-background: var(--brand-500);
+      --button-border: var(--brand-500);
+      --button-text: var(--light-100);
+      --button-background-hover: color-mix(in lab, var(--brand-500) 85%, white);
+      --button-border-hover: var(--button-background-hover);
+      --button-text-hover: var(--light-100);
+    }
+
+    .cta-contact_image {
+      display: none;
+      width: 100%;
+      height: 100%;
+      min-height: 28rem;
+      object-fit: cover;
+      border-radius: var(--radius-main);
+      @media (width >= 64rem) {
+        display: block;
       }
     }
   }

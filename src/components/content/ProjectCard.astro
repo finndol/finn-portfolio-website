@@ -25,16 +25,18 @@ const {
   <article class:list={["project-card_wrap", className]}>
     <a class="project-card_link" href={`/projects/${project.slug}`}>
       <Img
-        class="project-card_image"
+        class:list={["project-card_image", project.tall && "tall"]}
         src={project.cover}
         alt=""
         variant="constrained"
         sizes="(width >= 48rem) 50vw, 100vw"
       />
-      <Tag class="project-card_title text-style-h5">{project.title}</Tag>
+      <span class="project-card_row">
+        <Tag class="project-card_title text-style-h4">{project.title}</Tag>
+        <ToolIcons tools={project.tools} />
+      </span>
     </a>
     <p class="project-card_text text-style-main">{project.summary}</p>
-    <ToolIcons tools={project.tools} />
   </article>
 )}
 
@@ -49,7 +51,7 @@ const {
     .project-card_link {
       display: flex;
       flex-direction: column;
-      gap: var(--space-4);
+      gap: var(--space-5);
       color: inherit;
       text-decoration: none;
       &::after {
@@ -63,6 +65,17 @@ const {
       object-fit: cover;
       border-radius: var(--radius-main);
       transition: transform 400ms var(--hover-ease);
+    }
+
+    .project-card_image.tall {
+      aspect-ratio: 649 / 584;
+    }
+
+    .project-card_row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
     }
 
     .project-card_link:hover .project-card_image {

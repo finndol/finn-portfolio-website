@@ -1,39 +1,23 @@
 ---
 import Layout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/wrapper/Section.astro";
-import ContentWrapper from "@/components/wrapper/ContentWrapper.astro";
-import Grid from "@/components/wrapper/Grid.astro";
 import Heading from "@/components/typography/Heading.astro";
-import Paragraph from "@/components/typography/Paragraph.astro";
-import ButtonWrapper from "@/components/wrapper/ButtonWrapper.astro";
-import Button from "@/components/Button.astro";
-import Img from "@/components/media/Img.astro";
+import Slider from "@/components/interactive/Slider.astro";
 import HeroHome from "@/components/content/HeroHome.astro";
-import ProjectCard from "@/components/content/ProjectCard.astro";
+import IntroText from "@/components/content/IntroText.astro";
+import ProjectList from "@/components/content/ProjectList.astro";
 import TestimonialCard from "@/components/content/TestimonialCard.astro";
-import VideoCard from "@/components/content/VideoCard.astro";
+import TechStack from "@/components/content/TechStack.astro";
+import FeatureCard from "@/components/content/FeatureCard.astro";
+import VideoGrid from "@/components/content/VideoGrid.astro";
+import YouTubeButton from "@/components/content/YouTubeButton.astro";
 import CtaContact from "@/components/content/CtaContact.astro";
+import Grid from "@/components/wrapper/Grid.astro";
 import melbourne from "@/assets/images/melbourne-ux-workshop.jpg";
 import frontrow from "@/assets/images/frontrow-conference.jpg";
+import matchRelevant from "@/assets/images/match-relevant-podcast.jpg";
+import greatDesignLead from "@/assets/images/great-design-lead-podcast.jpg";
 import { projects, testimonials, videos } from "@/data/site.ts";
-import { YOUTUBE_CHANNEL_URL } from "@/consts.ts";
-
-const features = [
-  {
-    image: melbourne,
-    alt: "Finn presenting to a room of UX designers in Melbourne",
-    title: "Melbourne <em>UX Workshop</em>",
-    text: "In Melbourne, I spoke to a group of UX designers about useful web design & development workflow we’re using at Antler.",
-    href: "https://youtu.be/a6udgb-HLb8",
-  },
-  {
-    image: frontrow,
-    alt: "Finn on stage at the FrontRow design conference",
-    title: "FrontRow <em>Design Conference</em>",
-    text: "At Front Row, I shared 6 marketing strategies to help designers attracts clients with organic content.",
-    href: "https://www.youtube.com/watch?v=P-oYszO91jM",
-  },
-];
 ---
 
 <Layout>
@@ -43,72 +27,74 @@ const features = [
   </Section>
 
   {/* Intro */}
-  <Section paddingTop="small">
-    <ContentWrapper>
-      <Paragraph variant="h3" maxWidth={36} class="margin-top-0">
-        I'm Finn, Designer &amp; Web Developer.
-      </Paragraph>
-      <Paragraph variant="h3" maxWidth={36}>
-        Currently, I’m building an industry-leading venture capital website at
-        <a href="https://www.antler.co/">Antler.</a> In my spare time, I enjoy
-        sharing my learnings on <a href={YOUTUBE_CHANNEL_URL}>YouTube</a> and
-        speaking at design events.
-      </Paragraph>
-    </ContentWrapper>
+  <Section paddingTop="small" paddingBottom="large">
+    <IntroText />
   </Section>
 
   {/* Featured projects */}
   <Section theme="light">
     <Heading>Featured projects</Heading>
-    <Grid medium={2}>
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </Grid>
+    <ProjectList projects={projects} />
   </Section>
 
   {/* Testimonials */}
   <Section class="background-2">
     <Heading>Testimonials from <em>great clients</em></Heading>
-    <Grid variant="autofit" minColumnWidth={20} maxColumnCount={3}>
+    <Slider label="Client testimonials" variant="contained" xsmall={1.05} medium={2} large={3}>
       {testimonials.map((testimonial) => <TestimonialCard testimonial={testimonial} />)}
-    </Grid>
+    </Slider>
   </Section>
+
+  {/* Tech stack */}
+  <TechStack />
 
   {/* Places I'm featured */}
   <Section theme="light">
-    <Heading>Places I'm <em>featured</em></Heading>
-    {features.map((feature) => (
-      <ContentWrapper>
-        <Img
-          class="radius-main"
-          src={feature.image}
-          alt={feature.alt}
-          variant="constrained"
-          sizes="(width >= 90rem) 85rem, 100vw"
-        />
-        <Heading tag="h3" variant="h4" class="margin-top-5">
-          <Fragment set:html={feature.title} />
-        </Heading>
-        <Paragraph maxWidth={46}>{feature.text}</Paragraph>
-        <ButtonWrapper class="margin-top-4">
-          <Button href={feature.href}>Watch video</Button>
-        </ButtonWrapper>
-      </ContentWrapper>
-    ))}
+    <Heading>Places I'm featured</Heading>
+    <Grid medium={2} class="gap-row-8">
+      <FeatureCard
+        image={melbourne}
+        imageAlt="Finn presenting to a room of UX designers in Melbourne"
+        title={["Melbourne", "UX Workshop"]}
+        text="In Melbourne, I spoke to a group of UX designers about useful web design & development workflow we’re using at Antler."
+        href="https://youtu.be/a6udgb-HLb8"
+      />
+      <FeatureCard
+        image={frontrow}
+        imageAlt="Finn's FrontRow talk: attracting the right clients with content"
+        title={["FrontRow", "Design Conference"]}
+        text="At Front Row, I shared 6 marketing strategies to help designers attracts clients with organic content."
+        href="https://www.youtube.com/watch?v=P-oYszO91jM"
+      />
+      <FeatureCard
+        image={matchRelevant}
+        imageAlt="Match Relevant Founder's Podcast"
+        title={["Match Relevant", "Founder's Podcast"]}
+        text="I joined the Match Relevant Podcast to share insights about how founders can use Webflow to scale startups."
+        href="https://www.youtube.com/watch?v=dlfknvBU2Io"
+        hideOnMobile
+      />
+      <FeatureCard
+        image={greatDesignLead}
+        imageAlt="The Great Design Lead Podcast"
+        title={["The Great Design Lead", "Podcast"]}
+        text="I joined Emily Giordano for a conversation about working & travelling the world as web designer."
+        href="https://creators.spotify.com/pod/show/emily-giordano/episodes/94-Finn-Dollimore-e1uufbo"
+        hideOnMobile
+      />
+    </Grid>
   </Section>
 
   {/* YouTube videos */}
   <Section>
-    <Heading>YouTube <em>videos</em></Heading>
-    <Grid medium={2}>
-      {videos.slice(0, 4).map((video) => <VideoCard video={video} />)}
-    </Grid>
-    <ButtonWrapper class="margin-top-0">
-      <Button href="/videos">See all videos</Button>
-    </ButtonWrapper>
+    <YouTubeButton>
+      <Heading class="margin-top-0 margin-bottom-0">YouTube videos</Heading>
+    </YouTubeButton>
+    <VideoGrid videos={videos} />
   </Section>
 
   {/* Contact */}
-  <Section class="background-2">
+  <Section>
     <CtaContact />
   </Section>
 </Layout>

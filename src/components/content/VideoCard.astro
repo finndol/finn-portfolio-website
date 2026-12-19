@@ -9,6 +9,8 @@ interface Props {
   video: Video;
   /** Heading level. */
   headingTag?: "h2" | "h3";
+  /** Show the category under the title. */
+  showCategory?: boolean;
   class?: string;
 }
 
@@ -16,6 +18,7 @@ const {
   render = true,
   video,
   headingTag: Tag = "h3",
+  showCategory = true,
   class: className,
 } = Astro.props;
 ---
@@ -32,7 +35,9 @@ const {
       />
       <Tag class="video-card_title text-style-main">{video.title}</Tag>
     </a>
-    <p class="video-card_category text-style-small">{video.category}</p>
+    {showCategory && (
+      <p class="video-card_category text-style-small">{video.category}</p>
+    )}
   </article>
 )}
 

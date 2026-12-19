@@ -1,9 +1,8 @@
 ---
 import Layout from "@/layouts/BaseLayout.astro";
 import Section from "@/components/wrapper/Section.astro";
-import Grid from "@/components/wrapper/Grid.astro";
 import Heading from "@/components/typography/Heading.astro";
-import VideoCard from "@/components/content/VideoCard.astro";
+import VideoGrid from "@/components/content/VideoGrid.astro";
 import { videos } from "@/data/site.ts";
 ---
 
@@ -11,8 +10,6 @@ import { videos } from "@/data/site.ts";
   {/* Videos */}
   <Section paddingTop="navoverlap">
     <Heading tag="h1">YouTube <em>videos</em></Heading>
-    <Grid medium={2}>
-      {videos.map((video) => <VideoCard video={video} headingTag="h2" />)}
-    </Grid>
+    <VideoGrid videos={videos} showCategory headingTag="h2" />
   </Section>
 </Layout>

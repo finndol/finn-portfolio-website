@@ -1,0 +1,114 @@
+---
+import Img from "@/components/media/Img.astro";
+import background from "@/assets/images/tech-stack-bg.jpg";
+import webflow from "@/assets/images/stack/webflow.png";
+import figma from "@/assets/images/stack/figma.svg";
+import photoshop from "@/assets/images/stack/photoshop.svg";
+import premiere from "@/assets/images/stack/premiere.svg";
+import framer from "@/assets/images/stack/framer.png";
+import afterEffects from "@/assets/images/stack/after-effects.svg";
+import linear from "@/assets/images/stack/linear.svg";
+import other from "@/assets/images/stack/other.svg";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+
+const tools = [
+  { src: webflow, name: "Webflow" },
+  { src: figma, name: "Figma" },
+  { src: photoshop, name: "Photoshop" },
+  { src: premiere, name: "Premiere Pro" },
+  { src: framer, name: "Framer" },
+  { src: afterEffects, name: "After Effects" },
+  { src: linear, name: "Linear" },
+  { src: other, name: "" },
+];
+---
+
+{render && (
+  <section class="tech-stack_wrap theme-dark" aria-labelledby="tech-stack-title">
+    <Img class="tech-stack_background" src={background} alt="" fill />
+    <h2 class="tech-stack_title text-style-serif" id="tech-stack-title">Tech stack</h2>
+    <ul class="tech-stack_dock">
+      {tools.map((tool) => (
+        <li class="tech-stack_item" title={tool.name || undefined}>
+          <Img
+            class="tech-stack_icon"
+            src={tool.src}
+            alt={tool.name}
+            variant="densities"
+            width={70}
+            height={70}
+            transparent
+          />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style is:global>
+  @layer components {
+    .tech-stack_wrap {
+      position: relative;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      aspect-ratio: 1425 / 803;
+      max-height: 56rem;
+      padding: var(--space-8) var(--site-margin) var(--space-5);
+      overflow: hidden;
+      color: var(--light-100);
+      @media (width >= 48rem) {
+        display: flex;
+      }
+    }
+
+    .tech-stack_background {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .tech-stack_title {
+      position: relative;
+      margin: auto 0;
+      font-size: var(--h1);
+      color: var(--light-100);
+    }
+
+    .tech-stack_dock {
+      position: relative;
+      display: flex;
+      gap: 1rem;
+      padding: 0.75rem;
+      background-color: rgb(255 255 255 / 0.2);
+      backdrop-filter: blur(1.25rem);
+      border-radius: 1.5rem;
+    }
+
+    .tech-stack_item {
+      transition: transform var(--hover-duration) var(--hover-ease);
+      transform-origin: bottom center;
+      @media (hover: hover) {
+        &:hover {
+          transform: scale(1.2) translateY(-0.25rem);
+        }
+      }
+    }
+
+    .tech-stack_icon {
+      display: block;
+      width: clamp(3rem, 4.9vw, 4.375rem);
+      height: auto;
+      border-radius: 1rem;
+    }
+  }
+</style>

@@ -15,6 +15,7 @@ const { render = true } = Astro.props;
 
 {render && (
   <div class="hero-home_wrap">
+    <div class="hero-home_header">
     <h1 class="hero-home_title heading text-style-h1">
       Designer, Developer <em>&amp; Content Creator</em>
     </h1>
@@ -37,6 +38,7 @@ const { render = true } = Astro.props;
         </a>
       </li>
     </ul>
+    </div>
     <div class="hero-home_media">
       <Img
         class="hero-home_image hero-home_image-wide"
@@ -83,6 +85,17 @@ const { render = true } = Astro.props;
       gap: var(--space-6);
     }
 
+    .hero-home_header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      @media (width >= 64rem) {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
     .hero-home_title {
       margin: 0;
       & em {
@@ -91,13 +104,17 @@ const { render = true } = Astro.props;
     }
 
     .hero-home_socials {
-      display: flex;
-      flex-wrap: wrap;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: var(--space-3);
+      @media (width >= 30rem) {
+        display: flex;
+        flex-wrap: wrap;
+      }
     }
 
     .hero-home_social {
-      display: inline-flex;
+      display: flex;
       align-items: center;
       gap: 0.625rem;
       padding: 0.625rem 1rem 0.625rem 0.75rem;
@@ -123,16 +140,20 @@ const { render = true } = Astro.props;
     }
 
     .hero-home_arrow {
-      margin-left: var(--space-1);
+      margin-left: auto;
+      padding-left: var(--space-1);
     }
 
     .hero-home_media {
       display: grid;
       grid-template-columns: 1fr;
       gap: var(--space-4);
-      margin-top: var(--space-2);
       @media (width >= 48rem) {
         grid-template-columns: 1fr 1fr;
+      }
+      @media (width >= 64rem) {
+        grid-template-columns: 2.2fr 1fr 1fr;
+        height: clamp(24rem, 33.5vw, 34rem);
       }
     }
 
@@ -140,22 +161,34 @@ const { render = true } = Astro.props;
       display: block;
       width: 100%;
       height: 100%;
-      aspect-ratio: 453 / 500;
+      aspect-ratio: 342 / 462;
       object-fit: cover;
       border-radius: var(--radius-main);
+      @media (width >= 64rem) {
+        aspect-ratio: auto;
+      }
     }
 
     .hero-home_image-wide {
-      aspect-ratio: 929 / 416;
+      display: none;
       @media (width >= 48rem) {
+        display: block;
         grid-column: 1 / -1;
+        aspect-ratio: 929 / 416;
+      }
+      @media (width >= 64rem) {
+        grid-column: auto;
+        aspect-ratio: auto;
       }
     }
 
     .hero-home_video {
       position: relative;
-      display: block;
+      display: none;
       color: var(--light-100);
+      @media (width >= 48rem) {
+        display: block;
+      }
     }
 
     .hero-home_play {
