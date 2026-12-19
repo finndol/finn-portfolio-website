@@ -1,0 +1,48 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Heading from "@/components/typography/Heading.astro";
+import ProjectHero from "@/components/content/ProjectHero.astro";
+import ProjectDetails from "@/components/content/ProjectDetails.astro";
+import ProjectGallery from "@/components/content/ProjectGallery.astro";
+import ProjectCard from "@/components/content/ProjectCard.astro";
+import { projects, type Project } from "@/data/site.ts";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+interface Props {
+  project: Project;
+}
+
+const { project } = Astro.props;
+const more = projects.filter((p) => p.slug !== project.slug).slice(0, 2);
+---
+
+<Layout
+  title={project.title}
+  description={project.summary}
+  image={project.cover.src}
+>
+  <ProjectHero project={project} />
+
+  {/* Overview */}
+  <Section theme="light" paddingBottom="small">
+    <ProjectDetails project={project} />
+  </Section>
+
+  {/* Gallery */}
+  <Section theme="light" paddingTop="none">
+    <ProjectGallery images={project.gallery} label={project.title} />
+  </Section>
+
+  {/* More projects */}
+  <Section>
+    <Heading>More <em>projects</em></Heading>
+    <Grid medium={2}>
+      {more.map((p) => <ProjectCard project={p} />)}
+    </Grid>
+  </Section>
+</Layout>

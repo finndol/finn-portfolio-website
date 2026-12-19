@@ -1,0 +1,93 @@
+---
+import Img from "@/components/media/Img.astro";
+import type { Project } from "@/data/site.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Project to show. */
+  project: Project;
+}
+
+const { render = true, project } = Astro.props;
+---
+
+{render && project && (
+  <header class="project-hero_wrap theme-dark">
+    <picture class="project-hero_media">
+      <Img
+        class="project-hero_image desktop"
+        src={project.heroDesktop}
+        alt=""
+        loading="eager"
+        fetchPriority="high"
+      />
+      <Img
+        class="project-hero_image mobile"
+        src={project.heroMobile}
+        alt=""
+        loading="eager"
+      />
+    </picture>
+    <div class="project-hero_content">
+      <h1 class="project-hero_title heading text-style-h2">
+        {project.headline[0]}<br />{project.headline[1]}
+      </h1>
+    </div>
+  </header>
+)}
+
+<style is:global>
+  @layer components {
+    .project-hero_wrap {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      min-height: min(75svh, 46rem);
+      padding: var(--section-space-nav-overlap) var(--site-margin) var(--space-7);
+      background-color: var(--background);
+      color: var(--text);
+      overflow: hidden;
+    }
+
+    .project-hero_media {
+      position: absolute;
+      inset: 0;
+      &::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 50%);
+      }
+    }
+
+    .project-hero_image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      &.mobile {
+        display: none;
+      }
+      @media (width < 48rem) {
+        &.desktop {
+          display: none;
+        }
+        &.mobile {
+          display: block;
+        }
+      }
+    }
+
+    .project-hero_content {
+      position: relative;
+      width: 100%;
+      max-width: var(--max-width-main);
+      margin-inline: auto;
+    }
+
+    .project-hero_title {
+      margin: 0;
+      text-transform: uppercase;
+    }
+  }
+</style>

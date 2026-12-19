@@ -1,0 +1,82 @@
+---
+import Img from "@/components/media/Img.astro";
+import ToolIcons from "@/components/content/ToolIcons.astro";
+import type { Project } from "@/data/site.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Project to show. */
+  project: Project;
+  /** Heading level. */
+  headingTag?: "h2" | "h3" | "h4";
+  class?: string;
+}
+
+const {
+  render = true,
+  project,
+  headingTag: Tag = "h3",
+  class: className,
+} = Astro.props;
+---
+
+{render && project && (
+  <article class:list={["project-card_wrap", className]}>
+    <a class="project-card_link" href={`/projects/${project.slug}`}>
+      <Img
+        class="project-card_image"
+        src={project.cover}
+        alt=""
+        variant="constrained"
+        sizes="(width >= 48rem) 50vw, 100vw"
+      />
+      <Tag class="project-card_title text-style-h5">{project.title}</Tag>
+    </a>
+    <p class="project-card_text text-style-main">{project.summary}</p>
+    <ToolIcons tools={project.tools} />
+  </article>
+)}
+
+<style is:global>
+  @layer components {
+    .project-card_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .project-card_link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      color: inherit;
+      text-decoration: none;
+      &::after {
+        content: none;
+      }
+    }
+
+    .project-card_image {
+      width: 100%;
+      aspect-ratio: 441 / 281;
+      object-fit: cover;
+      border-radius: var(--radius-main);
+      transition: transform 400ms var(--hover-ease);
+    }
+
+    .project-card_link:hover .project-card_image {
+      transform: scale(1.015);
+    }
+
+    .project-card_title {
+      margin: 0;
+    }
+
+    .project-card_text {
+      margin: 0;
+      max-width: 48ch;
+      color: var(--text-2);
+    }
+  }
+</style>

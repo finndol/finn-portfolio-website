@@ -1,0 +1,57 @@
+---
+import Img from "@/components/media/Img.astro";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Gallery images. The first two sit side by side. */
+  images: ImageMetadata[];
+  /** Alt text prefix. */
+  label: string;
+}
+
+const { render = true, images, label } = Astro.props;
+---
+
+{render && images.length > 0 && (
+  <div class="project-gallery_wrap">
+    {images.map((image, index) => (
+      <Img
+        class:list={["project-gallery_image", index < 2 && "half"]}
+        src={image}
+        alt={`${label} screenshot ${index + 1}`}
+        variant="constrained"
+        sizes={index < 2 ? "(width >= 48rem) 50vw, 100vw" : "(width >= 90rem) 85rem, 100vw"}
+      />
+    ))}
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .project-gallery_wrap {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-5);
+      @media (width >= 48rem) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .project-gallery_image {
+      width: 100%;
+      height: auto;
+      border-radius: var(--radius-main);
+      @media (width >= 48rem) {
+        grid-column: 1 / -1;
+        &.half {
+          grid-column: auto;
+          aspect-ratio: 457 / 400;
+          height: 100%;
+          object-fit: cover;
+        }
+      }
+    }
+  }
+</style>

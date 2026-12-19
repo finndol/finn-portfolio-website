@@ -1,0 +1,65 @@
+---
+import type { Tool } from "@/data/site.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Tools used. */
+  tools: Tool[];
+  class?: string;
+}
+
+const { render = true, tools, class: className } = Astro.props;
+const labels: Record<Tool, string> = { figma: "Figma", webflow: "Webflow" };
+---
+
+{render && tools.length > 0 && (
+  <ul class:list={["tool-icons_wrap", className]}>
+    {tools.map((tool) => (
+      <li class:list={["tool-icons_item", tool]} title={labels[tool]}>
+        <span class="sr-only">{labels[tool]}</span>
+        {tool === "figma" ? (
+          <svg viewBox="0 0 38 57" aria-hidden="true">
+            <path fill="#1abcfe" d="M19 28.5a9.5 9.5 0 1 1 19 0 9.5 9.5 0 0 1-19 0z" />
+            <path fill="#0acf83" d="M0 47.5A9.5 9.5 0 0 1 9.5 38H19v9.5a9.5 9.5 0 1 1-19 0z" />
+            <path fill="#ff7262" d="M19 0v19h9.5a9.5 9.5 0 1 0 0-19H19z" />
+            <path fill="#f24e1e" d="M0 9.5A9.5 9.5 0 0 0 9.5 19H19V0H9.5A9.5 9.5 0 0 0 0 9.5z" />
+            <path fill="#a259ff" d="M0 28.5A9.5 9.5 0 0 0 9.5 38H19V19H9.5A9.5 9.5 0 0 0 0 28.5z" />
+          </svg>
+        ) : (
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="#fff"
+              d="M23 5.5 15.98 19.2H9.4l2.93-5.68h-.13C9.78 16.66 6.18 18.74 1 19.2v-5.6s3.31-.2 5.26-2.24H1V5.5h5.92v4.87l.13-.01L9.47 5.5h4.47v4.84l.13-.01 2.51-4.83H23z"
+            />
+          </svg>
+        )}
+      </li>
+    ))}
+  </ul>
+)}
+
+<style is:global>
+  @layer components {
+    .tool-icons_wrap {
+      display: flex;
+      gap: var(--space-2);
+    }
+
+    .tool-icons_item {
+      display: grid;
+      place-items: center;
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: var(--radius-small);
+      background-color: var(--dark-900);
+      & svg {
+        height: 1.125rem;
+        width: auto;
+      }
+      &.webflow {
+        background-color: #146ef5;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,179 @@
+---
+import Img from "@/components/media/Img.astro";
+import laptop from "@/assets/images/hero-antler-laptop.jpg";
+import speaking from "@/assets/images/hero-speaking.jpg";
+import linkedinIcon from "@/assets/images/linkedin.png";
+import { LINKEDIN_URL, YOUTUBE_URL, YOUTUBE_CHANNEL_URL } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+}
+
+const { render = true } = Astro.props;
+---
+
+{render && (
+  <div class="hero-home_wrap">
+    <h1 class="hero-home_title heading text-style-h1">
+      Designer, Developer <em>&amp; Content Creator</em>
+    </h1>
+    <ul class="hero-home_socials">
+      <li>
+        <a class="hero-home_social linkedin" href={LINKEDIN_URL}>
+          <Img src={linkedinIcon} alt="" variant="densities" width={24} height={24} transparent loading="eager" />
+          LinkedIn
+          <span class="hero-home_arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+      <li>
+        <a class="hero-home_social youtube" href={YOUTUBE_URL}>
+          <svg viewBox="0 0 24 17" aria-hidden="true">
+            <rect width="24" height="17" rx="4" fill="#ff0000" />
+            <path d="M9.6 4.8v7.4l6.4-3.7z" fill="#fff" />
+          </svg>
+          YouTube
+          <span class="hero-home_arrow" aria-hidden="true">↗</span>
+        </a>
+      </li>
+    </ul>
+    <div class="hero-home_media">
+      <Img
+        class="hero-home_image hero-home_image-wide"
+        src={laptop}
+        alt="Antler website shown on a laptop"
+        variant="constrained"
+        sizes="(width >= 90rem) 85rem, 100vw"
+        loading="eager"
+        fetchPriority="high"
+      />
+      <Img
+        class="hero-home_image"
+        src={speaking}
+        alt="Finn speaking at a design event"
+        variant="constrained"
+        sizes="(width >= 48rem) 50vw, 100vw"
+      />
+      <a class="hero-home_video" href={YOUTUBE_CHANNEL_URL}>
+        <video
+          class="hero-home_image"
+          src="/media/hero-youtube.mp4"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          aria-hidden="true"
+        />
+        <span class="sr-only">Watch Finn on YouTube</span>
+        <span class="hero-home_play" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
+        </span>
+      </a>
+    </div>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .hero-home_wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .hero-home_title {
+      margin: 0;
+      & em {
+        display: block;
+      }
+    }
+
+    .hero-home_socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .hero-home_social {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.625rem;
+      padding: 0.625rem 1rem 0.625rem 0.75rem;
+      background-color: var(--background-3);
+      color: var(--text);
+      border-radius: var(--radius-round);
+      text-decoration: none;
+      font-weight: var(--primary-medium);
+      transition: opacity var(--hover-duration) var(--hover-ease);
+      &.linkedin {
+        background-color: #182a47;
+      }
+      & img,
+      & svg {
+        width: 1.5rem;
+        height: auto;
+      }
+      @media (hover: hover) {
+        &:hover {
+          opacity: 0.85;
+        }
+      }
+    }
+
+    .hero-home_arrow {
+      margin-left: var(--space-1);
+    }
+
+    .hero-home_media {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-2);
+      @media (width >= 48rem) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .hero-home_image {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 453 / 500;
+      object-fit: cover;
+      border-radius: var(--radius-main);
+    }
+
+    .hero-home_image-wide {
+      aspect-ratio: 929 / 416;
+      @media (width >= 48rem) {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .hero-home_video {
+      position: relative;
+      display: block;
+      color: var(--light-100);
+    }
+
+    .hero-home_play {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      & svg {
+        width: 3.5rem;
+        height: 3.5rem;
+        opacity: 0.85;
+        filter: drop-shadow(0 0.25rem 1rem rgb(0 0 0 / 0.3));
+        transition: transform var(--hover-duration) var(--hover-ease);
+      }
+    }
+
+    .hero-home_video:hover .hero-home_play svg {
+      transform: scale(1.1);
+    }
+  }
+</style>

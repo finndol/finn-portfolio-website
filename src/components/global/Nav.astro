@@ -1,0 +1,279 @@
+---
+import { Image } from "astro:assets";
+import NavLink from "@/components/global/NavLink.astro";
+import avatar from "@/assets/images/finn-avatar.jpg";
+import { SITE_NAME } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Fix the nav over the page. */
+  navOverlap?: boolean;
+}
+
+const { render = true, navOverlap = false } = Astro.props;
+---
+
+{render && (
+  <header class:list={["nav_wrap", navOverlap && "nav-overlap"]}>
+    <div class="nav_inner theme-dark">
+      <a class="nav_logo" href="/">
+        <Image
+          class="nav_avatar"
+          src={avatar}
+          alt=""
+          width={76}
+          height={76}
+          loading="eager"
+        />
+        <span class="nav_name">{SITE_NAME}</span>
+      </a>
+      <button
+        class="nav_toggle"
+        type="button"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+      >
+        <span class="nav_toggle_icon" />
+      </button>
+      <nav class="nav_menu" id="nav-menu" aria-label="Main">
+        <ul class="nav_links">
+          <NavLink href="/projects">Work</NavLink>
+          <NavLink href="/videos">Videos</NavLink>
+          <NavLink href="/testimonials">Testimonials</NavLink>
+          <li class="nav_cta_item">
+            <a class="nav_cta" href="/contact">Contact</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+)}
+
+<noscript>
+  <style>
+    .nav_toggle {
+      display: none;
+    }
+    .nav_menu {
+      display: block;
+    }
+  </style>
+</noscript>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".nav_wrap");
+  const toggle = nav?.querySelector<HTMLButtonElement>(".nav_toggle");
+
+  if (nav && toggle) {
+    const setOpen = (open: boolean) => {
+      nav.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", String(open));
+    };
+
+    toggle.addEventListener("click", () => {
+      setOpen(toggle.getAttribute("aria-expanded") !== "true");
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && nav.classList.contains("open")) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener("click", (event) => {
+      const target = event.target;
+      if (!nav.classList.contains("open") || !(target instanceof Node)) return;
+      if (!nav.contains(target)) setOpen(false);
+    });
+
+    window
+      .matchMedia("(width >= 48rem)")
+      .addEventListener("change", (event) => {
+        if (event.matches) setOpen(false);
+      });
+  }
+</script>
+
+<style is:global>
+  @layer components {
+    .nav_wrap {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: center;
+      padding: var(--space-3) var(--site-margin) 0;
+      pointer-events: none;
+
+      &.nav-overlap {
+        position: fixed;
+        inset-inline: 0;
+      }
+    }
+
+    .nav_inner {
+      position: relative;
+      width: 100%;
+      max-width: 42rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0 var(--space-4);
+      padding: 0.375rem;
+      background-color: color-mix(in lab, var(--background-2) 92%, transparent);
+      backdrop-filter: blur(1rem);
+      border-radius: 1.75rem;
+      box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 0.25);
+      color: var(--text);
+      pointer-events: auto;
+    }
+
+    .nav_logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding-right: var(--space-2);
+      color: inherit;
+      text-decoration: none;
+      font-weight: var(--primary-semibold);
+      letter-spacing: -0.01em;
+    }
+
+    .nav_avatar {
+      width: 2.375rem;
+      height: 2.375rem;
+      border-radius: var(--radius-round);
+      object-fit: cover;
+    }
+
+    .nav_toggle {
+      --_icon-width: 1.25rem;
+      --_bar-gap: 0.4rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.375rem;
+      height: 2.375rem;
+      color: inherit;
+      border-radius: var(--radius-round);
+    }
+
+    .nav_toggle_icon {
+      position: relative;
+      display: block;
+      width: var(--_icon-width);
+      height: calc(var(--_bar-gap) + var(--border-width) * 2);
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        height: calc(var(--border-width) * 2);
+        background-color: currentcolor;
+        transition: transform var(--open-duration) var(--open-ease);
+      }
+      &::before {
+        top: 0;
+      }
+      &::after {
+        top: var(--_bar-gap);
+      }
+    }
+
+    .nav_wrap.open .nav_toggle_icon {
+      &::before {
+        transform: translateY(calc(var(--_bar-gap) / 2)) rotate(45deg);
+      }
+      &::after {
+        transform: translateY(calc(var(--_bar-gap) / -2)) rotate(-45deg);
+      }
+    }
+
+    .nav_menu {
+      display: none;
+      width: 100%;
+    }
+
+    .nav_wrap.open .nav_menu {
+      display: block;
+    }
+
+    .nav_links {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+      padding: var(--space-2) var(--space-2) var(--space-1);
+      font-size: var(--text-main);
+    }
+
+    .nav_link {
+      display: block;
+      padding-block: var(--space-1);
+      color: var(--text-2);
+      text-decoration: none;
+      transition: color var(--hover-duration) var(--hover-ease);
+      &[aria-current="page"] {
+        color: var(--text);
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+      }
+      @media (hover: hover) {
+        &:hover {
+          color: var(--text);
+        }
+      }
+    }
+
+    .nav_cta {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.5rem 1.125rem;
+      background-color: var(--text);
+      color: var(--background);
+      border-radius: var(--radius-round);
+      font-weight: var(--primary-semibold);
+      text-decoration: none;
+      transition: opacity var(--hover-duration) var(--hover-ease);
+      @media (hover: hover) {
+        &:hover {
+          opacity: 0.85;
+        }
+      }
+    }
+
+    @media (width >= 48rem) {
+      .nav_inner {
+        flex-wrap: nowrap;
+      }
+
+      .nav_toggle {
+        display: none;
+      }
+
+      .nav_menu {
+        display: block;
+        width: auto;
+      }
+
+      .nav_links {
+        flex-direction: row;
+        align-items: center;
+        gap: var(--space-4);
+        padding: 0;
+        font-size: var(--text-small);
+      }
+
+      .nav_link {
+        padding-block: 0;
+      }
+
+      .nav_cta_item {
+        margin-left: var(--space-1);
+      }
+    }
+  }
+</style>

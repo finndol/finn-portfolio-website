@@ -1,0 +1,18 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Heading from "@/components/typography/Heading.astro";
+import VideoCard from "@/components/content/VideoCard.astro";
+import { videos } from "@/data/site.ts";
+---
+
+<Layout title="Videos" description="Browse some of my featured YouTube videos!">
+  {/* Videos */}
+  <Section paddingTop="navoverlap">
+    <Heading tag="h1">YouTube <em>videos</em></Heading>
+    <Grid medium={2}>
+      {videos.map((video) => <VideoCard video={video} headingTag="h2" />)}
+    </Grid>
+  </Section>
+</Layout>

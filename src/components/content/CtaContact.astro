@@ -1,0 +1,65 @@
+---
+import Form from "@/components/form/Form.astro";
+import Input from "@/components/form/Input.astro";
+import Textarea from "@/components/form/Textarea.astro";
+import Button from "@/components/Button.astro";
+import { CONTACT_ENDPOINT } from "@/consts.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Heading level. */
+  headingTag?: "h1" | "h2";
+}
+
+const { render = true, headingTag: Tag = "h2" } = Astro.props;
+---
+
+{render && (
+  <div class="cta-contact_wrap">
+    <Tag class="heading text-style-h2 cta-contact_title">
+      Wanna get in <em>touch?</em>
+    </Tag>
+    <Form
+      name="contact"
+      action={CONTACT_ENDPOINT}
+      successMessage="Thanks for reaching out. I'll get back to you soon."
+      errorMessage="That didn't send. Please try again, or message me on LinkedIn."
+    >
+      <div class="cta-contact_fields">
+        <Input label="Full name" name="name" placeholder="Jane Smith" variant="text" required />
+        <Input label="Email" name="email" placeholder="jane@company.com" variant="email" required />
+        <Input label="Company" name="company" placeholder="Your company" variant="text" />
+        <Input label="How did you find me?" name="source" placeholder="LinkedIn, referral from..." variant="text" />
+      </div>
+      <Textarea label="Message" name="message" placeholder="Write your message here..." required />
+      <Button element="button" type="submit">Submit</Button>
+    </Form>
+  </div>
+)}
+
+<style is:global>
+  @layer components {
+    .cta-contact_wrap {
+      width: 100%;
+      max-width: 44rem;
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-6);
+    }
+
+    .cta-contact_title {
+      margin: 0;
+      text-align: center;
+    }
+
+    .cta-contact_fields {
+      display: grid;
+      gap: var(--space-4);
+      @media (width >= 48rem) {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+  }
+</style>

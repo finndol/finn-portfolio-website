@@ -1,0 +1,24 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Heading from "@/components/typography/Heading.astro";
+import TestimonialCard from "@/components/content/TestimonialCard.astro";
+import CtaContact from "@/components/content/CtaContact.astro";
+import { testimonials } from "@/data/site.ts";
+---
+
+<Layout title="Client Testimonials" description="Kind words from some of my clients">
+  {/* Testimonials */}
+  <Section paddingTop="navoverlap">
+    <Heading tag="h1">Testimonials <em>from great clients</em></Heading>
+    <Grid variant="autofit" minColumnWidth={20} maxColumnCount={3}>
+      {testimonials.map((testimonial) => <TestimonialCard testimonial={testimonial} />)}
+    </Grid>
+  </Section>
+
+  {/* Contact */}
+  <Section class="background-2">
+    <CtaContact />
+  </Section>
+</Layout>

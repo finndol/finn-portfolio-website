@@ -1,0 +1,102 @@
+---
+import Img from "@/components/media/Img.astro";
+import type { Testimonial } from "@/data/site.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Testimonial to show. */
+  testimonial: Testimonial;
+  class?: string;
+}
+
+const { render = true, testimonial: t, class: className } = Astro.props;
+---
+
+{render && t && (
+  <figure class:list={["testimonial-card_wrap theme-light", className]}>
+    {t.logo && (
+      <Img
+        class="testimonial-card_logo"
+        src={t.logo}
+        alt={t.logoAlt ?? ""}
+        variant="densities"
+        height={30}
+        transparent
+      />
+    )}
+    <blockquote class="testimonial-card_quote text-style-main">
+      <p>{t.quote}</p>
+    </blockquote>
+    <figcaption class="testimonial-card_person">
+      {t.avatar && (
+        <Img
+          class="testimonial-card_avatar"
+          src={t.avatar}
+          alt=""
+          variant="densities"
+          width={64}
+          height={64}
+        />
+      )}
+      <span>
+        <span class="testimonial-card_name text-style-h6">{t.name}</span>
+        <span class="testimonial-card_role text-style-small">{t.role}</span>
+      </span>
+    </figcaption>
+  </figure>
+)}
+
+<style is:global>
+  @layer components {
+    .testimonial-card_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-5);
+      margin: 0;
+      padding: var(--space-5);
+      background-color: var(--background-2);
+      color: var(--text);
+      border-radius: var(--radius-main);
+    }
+
+    .testimonial-card_logo {
+      height: 1.75rem;
+      width: auto;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .testimonial-card_quote {
+      flex-grow: 1;
+      margin: 0;
+    }
+
+    .testimonial-card_person {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      & > span {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-2);
+      }
+    }
+
+    .testimonial-card_avatar {
+      width: 4rem;
+      height: 4rem;
+      border-radius: var(--radius-round);
+      object-fit: cover;
+    }
+
+    .testimonial-card_name {
+      margin: 0;
+    }
+
+    .testimonial-card_role {
+      margin: 0;
+      color: var(--text-2);
+    }
+  }
+</style>

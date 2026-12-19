@@ -1,0 +1,24 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import Grid from "@/components/wrapper/Grid.astro";
+import Heading from "@/components/typography/Heading.astro";
+import ProjectCard from "@/components/content/ProjectCard.astro";
+import CtaContact from "@/components/content/CtaContact.astro";
+import { projects } from "@/data/site.ts";
+---
+
+<Layout title="Projects" schemaType="CollectionPage" description="Featured projects from some of my recent clients.">
+  {/* Projects */}
+  <Section paddingTop="navoverlap">
+    <Heading tag="h1">Featured <em>projects</em></Heading>
+    <Grid medium={2}>
+      {projects.map((project) => <ProjectCard project={project} headingTag="h2" />)}
+    </Grid>
+  </Section>
+
+  {/* Contact */}
+  <Section class="background-2">
+    <CtaContact />
+  </Section>
+</Layout>

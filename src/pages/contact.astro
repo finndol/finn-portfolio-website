@@ -1,0 +1,12 @@
+---
+import Layout from "@/layouts/BaseLayout.astro";
+import Section from "@/components/wrapper/Section.astro";
+import CtaContact from "@/components/content/CtaContact.astro";
+---
+
+<Layout title="Contact" schemaType="ContactPage" description="If you'd like to contact me, feel free to reach out!">
+  {/* Contact */}
+  <Section paddingTop="navoverlap" class="flex-grow">
+    <CtaContact headingTag="h1" />
+  </Section>
+</Layout>

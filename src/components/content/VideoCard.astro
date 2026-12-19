@@ -1,0 +1,77 @@
+---
+import Img from "@/components/media/Img.astro";
+import type { Video } from "@/data/site.ts";
+
+interface Props {
+  /** Set to `false` to omit the component. */
+  render?: boolean;
+  /** Video to show. */
+  video: Video;
+  /** Heading level. */
+  headingTag?: "h2" | "h3";
+  class?: string;
+}
+
+const {
+  render = true,
+  video,
+  headingTag: Tag = "h3",
+  class: className,
+} = Astro.props;
+---
+
+{render && video && (
+  <article class:list={["video-card_wrap", className]}>
+    <a class="video-card_link" href={video.href}>
+      <Img
+        class="video-card_image"
+        src={video.thumbnail}
+        alt=""
+        variant="constrained"
+        sizes="(width >= 48rem) 50vw, 100vw"
+      />
+      <Tag class="video-card_title text-style-main">{video.title}</Tag>
+    </a>
+    <p class="video-card_category text-style-small">{video.category}</p>
+  </article>
+)}
+
+<style is:global>
+  @layer components {
+    .video-card_wrap {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-1);
+    }
+
+    .video-card_link {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .video-card_image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      border-radius: var(--radius-main);
+      transition: opacity var(--hover-duration) var(--hover-ease);
+    }
+
+    .video-card_link:hover .video-card_image {
+      opacity: 0.85;
+    }
+
+    .video-card_title {
+      margin: 0;
+      font-weight: var(--primary-medium);
+    }
+
+    .video-card_category {
+      margin: 0;
+      color: var(--text-2);
+    }
+  }
+</style>
