@@ -5,3 +5,22 @@
 @import "./base.css" layer(base);
 @import "./patterns.css" layer(patterns);
 @import "./utilities.css" layer(utilities);
+
+/* Page transitions: cross-fade between pages */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 350ms;
+  animation-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none;
+  }
+}

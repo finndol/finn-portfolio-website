@@ -24,13 +24,17 @@ const {
 {render && project && (
   <article class:list={["project-card_wrap", className]}>
     <a class="project-card_link" href={`/projects/${project.slug}`}>
-      <Img
-        class:list={["project-card_image", project.tall && "tall"]}
-        src={project.cover}
-        alt=""
-        variant="constrained"
-        sizes="(width >= 48rem) 50vw, 100vw"
-      />
+      <span class:list={["project-card_visual", project.tall && "tall"]}>
+        <span class="project-card_image">
+          <Img
+            src={project.cover}
+            alt=""
+            variant="constrained"
+            sizes="(width >= 48rem) 50vw, 100vw"
+            fill
+          />
+        </span>
+      </span>
       <span class="project-card_row">
         <Tag class="project-card_title text-style-h4">{project.title}</Tag>
         <ToolIcons tools={project.tools} />
@@ -59,16 +63,23 @@ const {
       }
     }
 
-    .project-card_image {
+    .project-card_visual {
+      position: relative;
+      display: block;
       width: 100%;
       aspect-ratio: 441 / 281;
-      object-fit: cover;
+      overflow: hidden;
       border-radius: var(--radius-main);
-      transition: transform 400ms var(--hover-ease);
     }
 
-    .project-card_image.tall {
+    .project-card_visual.tall {
       aspect-ratio: 649 / 584;
+    }
+
+    .project-card_image {
+      position: absolute;
+      inset: 0;
+      transition: transform 400ms var(--hover-ease);
     }
 
     .project-card_row {

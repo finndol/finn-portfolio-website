@@ -1,6 +1,7 @@
 ---
 import Img from "@/components/media/Img.astro";
 import type { Video } from "@/data/site.ts";
+import { externalLink } from "@/utils/links.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -25,7 +26,7 @@ const {
 
 {render && video && (
   <article class:list={["video-card_wrap", className]}>
-    <a class="video-card_link" href={video.href}>
+    <a class="video-card_link" href={video.href} {...externalLink(video.href)}>
       <Img
         class="video-card_image"
         src={video.thumbnail}
@@ -70,6 +71,7 @@ const {
     }
 
     .video-card_title {
+      font-family: var(--primary-family);
       margin: 0;
       font-weight: var(--primary-medium);
     }

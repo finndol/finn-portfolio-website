@@ -12,6 +12,7 @@
 
   /* Typography primitives */
   --primary-family: var(--font-inter, system-ui, sans-serif);
+  --secondary-family: var(--font-general-sans, system-ui, sans-serif);
   --primary-regular: 400;
   --primary-medium: 500;
   --primary-semibold: 600;
@@ -152,7 +153,7 @@
   --text-large-text-transform: none;
   --text-large-margin-top: var(--space-4);
   --text-large-margin-bottom: var(--space-4);
-  --text-large-font-family: var(--primary-family);
+  --text-large-font-family: var(--secondary-family);
   --text-large-font-weight: var(--primary-regular);
   --text-large-text-wrap: pretty;
 
@@ -164,7 +165,7 @@
   --text-main-text-transform: none;
   --text-main-margin-top: var(--space-4);
   --text-main-margin-bottom: var(--space-4);
-  --text-main-font-family: var(--primary-family);
+  --text-main-font-family: var(--secondary-family);
   --text-main-font-weight: var(--primary-regular);
   --text-main-text-wrap: pretty;
 
@@ -176,7 +177,7 @@
   --text-small-text-transform: none;
   --text-small-margin-top: var(--space-4);
   --text-small-margin-bottom: var(--space-4);
-  --text-small-font-family: var(--primary-family);
+  --text-small-font-family: var(--secondary-family);
   --text-small-font-weight: var(--primary-regular);
   --text-small-text-wrap: pretty;
 

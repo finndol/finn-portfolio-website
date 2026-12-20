@@ -11,9 +11,9 @@ export const SITE_URL = "https://www.finndollimore.com";
 export const SITE_LOCALE = "en-AU";
 /** Routes excluded from search and the sitemap. Surrounding slashes are ignored. */
 export const NOINDEX_ROUTES: string[] = ["/404"];
-/** Contact form endpoint (e.g. a Formspree URL). Set PUBLIC_CONTACT_ENDPOINT to enable sending. */
-export const CONTACT_ENDPOINT: string | undefined =
-  import.meta.env.PUBLIC_CONTACT_ENDPOINT || undefined;
+/** Contact form endpoint. Defaults to the site's own Worker route; PUBLIC_CONTACT_ENDPOINT overrides it. */
+export const CONTACT_ENDPOINT: string =
+  import.meta.env.PUBLIC_CONTACT_ENDPOINT || "/api/contact";
 /** Social profiles. */
 export const LINKEDIN_URL = "https://linktw.in/gzUlgM";
 export const YOUTUBE_URL = "https://linktw.in/RTIoiL";

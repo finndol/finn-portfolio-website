@@ -29,6 +29,20 @@ export default defineConfig({
       },
     },
     {
+      name: "General Sans",
+      cssVariable: "--font-general-sans",
+      provider: fontProviders.local(),
+      options: {
+        variants: [
+          {
+            weight: "200 700",
+            style: "normal",
+            src: ["./src/assets/fonts/general-sans-variable.woff2"],
+          },
+        ],
+      },
+    },
+    {
       name: "Instrument Serif",
       cssVariable: "--font-instrument-serif",
       provider: fontProviders.local(),

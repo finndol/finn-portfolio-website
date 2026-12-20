@@ -36,6 +36,10 @@ const { render = true, headingTag: Tag = "h2" } = Astro.props;
         <Input label="How did you find me?" name="source" placeholder="LinkedIn, referral from..." variant="text" />
       </div>
       <Textarea label="Message" name="message" placeholder="Write your message here..." required />
+      <label class="cta-contact_trap" aria-hidden="true">
+        Website
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </label>
       <Button element="button" type="submit" class="cta-contact_submit">Submit</Button>
     </Form>
     </div>
@@ -51,6 +55,14 @@ const { render = true, headingTag: Tag = "h2" } = Astro.props;
 
 <style is:global>
   @layer components {
+    .cta-contact_trap {
+      position: absolute;
+      left: -100vw;
+      width: 0.0625rem;
+      height: 0.0625rem;
+      overflow: hidden;
+    }
+
     .cta-contact_wrap {
       width: 100%;
       display: grid;

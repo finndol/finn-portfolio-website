@@ -32,7 +32,7 @@ import { projects, testimonials, videos } from "@/data/site.ts";
   </Section>
 
   {/* Featured projects */}
-  <Section theme="light">
+  <Section id="work" theme="light">
     <Heading>Featured projects</Heading>
     <ProjectList projects={projects} />
   </Section>
@@ -40,13 +40,13 @@ import { projects, testimonials, videos } from "@/data/site.ts";
   {/* Testimonials */}
   <Section class="background-2">
     <Heading>Testimonials from <em>great clients</em></Heading>
-    <Slider label="Client testimonials" variant="contained" xsmall={1.05} medium={2} large={3}>
+    <Slider label="Client testimonials" variant="contained" xsmall={1} medium={2} large={3}>
       {testimonials.map((testimonial) => <TestimonialCard testimonial={testimonial} />)}
     </Slider>
   </Section>
 
   {/* Tech stack */}
-  <TechStack />
+  <TechStack render={false} />
 
   {/* Places I'm featured */}
   <Section theme="light">

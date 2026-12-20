@@ -1,6 +1,8 @@
 ---
 import ToolIcons from "@/components/content/ToolIcons.astro";
+import ArrowUpRight from "@/assets/icons/arrow-up-right.svg";
 import type { Project } from "@/data/site.ts";
+import { externalLink } from "@/utils/links.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -27,7 +29,7 @@ const { render = true, project } = Astro.props;
       <div>
         <dt class="project-details_label">Live site</dt>
         <dd class="project-details_value">
-          <a href={project.liveSite}>Click here <span aria-hidden="true">↗</span></a>
+          <a href={project.liveSite} {...externalLink(project.liveSite)}>Click here <ArrowUpRight class="project-details_arrow" aria-hidden="true" /></a>
         </dd>
       </div>
     </dl>
@@ -40,6 +42,13 @@ const { render = true, project } = Astro.props;
       display: flex;
       flex-direction: column;
       gap: var(--space-6);
+      width: 100%;
+      @media (width >= 64rem) {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: var(--space-8);
+      }
     }
 
     .project-details_text {
@@ -52,6 +61,10 @@ const { render = true, project } = Astro.props;
       display: flex;
       flex-wrap: wrap;
       gap: var(--space-4) var(--space-7);
+      @media (width >= 64rem) {
+        flex: none;
+        flex-wrap: nowrap;
+      }
       & > div {
         display: flex;
         flex-direction: column;
@@ -72,9 +85,19 @@ const { render = true, project } = Astro.props;
       font-size: var(--text-large);
       font-weight: var(--primary-semibold);
       & a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3em;
         color: inherit;
         text-decoration: none;
+        white-space: nowrap;
       }
+    }
+
+    .project-details_arrow {
+      width: 0.6875em;
+      flex: none;
+      height: auto;
     }
   }
 </style>

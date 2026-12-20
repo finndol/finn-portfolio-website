@@ -1,4 +1,4 @@
-# finndollimore.com (portfolio-website)
+# finndollimore.com (finn-portfolio-website)
 
 Finn Dollimore's portfolio, rebuilt from Framer in [Astro](https://astro.build) using
 [Lumos for Astro](https://lumosframework.com) (`npm create lumos@latest`), and hosted on
@@ -27,8 +27,10 @@ Read `LUMOS.md` before adding pages, components or styles.
 
 ## Contact form
 
-The form posts to `PUBLIC_CONTACT_ENDPOINT` (for example a Formspree form URL). Set it as a
-build variable in Cloudflare. Without it, the form shows but does not send.
+The form posts to `/api/contact`, handled by `worker/index.ts`, which emails the message with
+Cloudflare Email Sending. It needs `forms.finndollimore.com` onboarded as a sending domain and
+`CONTACT_TO` set as a Worker secret (a verified destination address). Until then the form
+shows its error message instead of sending. `PUBLIC_CONTACT_ENDPOINT` overrides the endpoint.
 
 ## Deploy on Cloudflare
 

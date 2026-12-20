@@ -1,3 +1,4 @@
 /home-2     /   301
 /structure  /   301
-/work       /projects   301
+/work       /#work   301
+/projects   /#work   301

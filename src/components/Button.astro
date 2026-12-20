@@ -6,6 +6,7 @@ import close from "@/assets/icons/close.svg";
 import play from "@/assets/icons/play.svg";
 import pause from "@/assets/icons/pause.svg";
 import { slotContent } from "@/utils/slots.ts";
+import { externalLink } from "@/utils/links.ts";
 
 type Emphasis = "primary" | "secondary";
 
@@ -108,7 +109,7 @@ const {
 const isLink = element === "link";
 const Tag = isLink ? "a" : "button";
 const tagAttrs = isLink
-  ? { href: href || "#" }
+  ? { href: href || "#", ...externalLink(href) }
   : { type: type === "submit" ? undefined : type };
 
 const marks = { play, close, arrow };

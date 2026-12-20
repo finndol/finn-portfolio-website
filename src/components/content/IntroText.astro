@@ -1,5 +1,9 @@
 ---
+import { getImage } from "astro:assets";
+import antlerPhoto from "@/assets/images/cursor-antler.jpg";
+import eventsPhoto from "@/assets/images/cursor-events.jpg";
 import { YOUTUBE_CHANNEL_URL } from "@/consts.ts";
+import { externalLink } from "@/utils/links.ts";
 
 interface Props {
   /** Set to `false` to omit the component. */
@@ -7,6 +11,9 @@ interface Props {
 }
 
 const { render = true } = Astro.props;
+
+const antler = await getImage({ src: antlerPhoto, width: 380, format: "webp" });
+const events = await getImage({ src: eventsPhoto, width: 380, format: "webp" });
 ---
 
 {render && (
@@ -14,12 +21,17 @@ const { render = true } = Astro.props;
     <p class="intro-text_line">I'm Finn, Designer &amp; Web Developer.</p>
     <p class="intro-text_line">
       Currently, I’m building an industry-leading venture capital website at{" "}
-      <a class="intro-text_highlight" href="https://www.antler.co/">Antler.<sup>*</sup></a>{" "}
+      <a class="intro-text_highlight" href="https://www.antler.co/" {...externalLink("https://www.antler.co/")} data-intro-preview="antler">Antler.<sup>*</sup></a>{" "}
       In my spare time, I enjoy sharing my learnings on{" "}
-      <a class="intro-text_highlight" href={YOUTUBE_CHANNEL_URL}>YouTube<sup>*</sup></a>{" "}
+      <a class="intro-text_highlight" href={YOUTUBE_CHANNEL_URL} {...externalLink(YOUTUBE_CHANNEL_URL)} data-intro-preview="youtube">YouTube<sup>*</sup></a>{" "}
       and speaking at design{" "}
-      <span class="intro-text_highlight">events.<sup>*</sup></span>
+      <span class="intro-text_highlight" data-intro-preview="events">events.<sup>*</sup></span>
     </p>
+    <div class="intro-text_preview" aria-hidden="true">
+      <img class="intro-text_media" data-intro-media="antler" data-src={antler.src} alt="" width="380" height="250" decoding="async" />
+      <video class="intro-text_media" data-intro-media="youtube" data-src="/media/cursor-youtube.mp4" width="500" height="280" muted loop playsinline preload="none" />
+      <img class="intro-text_media" data-intro-media="events" data-src={events.src} alt="" width="380" height="250" decoding="async" />
+    </div>
   </div>
 )}
 
@@ -30,6 +42,7 @@ const { render = true } = Astro.props;
       flex-direction: column;
       gap: 0.85em;
       max-width: 19em;
+      font-family: var(--primary-family);
       font-size: clamp(1.75rem, 1.12rem + 2.64vw, 3.5rem);
       font-weight: var(--primary-semibold);
       line-height: 1.23;
@@ -56,5 +69,147 @@ const { render = true } = Astro.props;
     a.intro-text_highlight:hover {
       color: var(--text);
     }
+
+    .intro-text_preview {
+      position: fixed;
+      z-index: 50;
+      top: 0;
+      left: 0;
+      width: 11.875rem;
+      aspect-ratio: 190 / 125;
+      overflow: clip;
+      background-color: var(--background-2);
+      border: var(--border-width) solid #222;
+      border-radius: 0.625rem;
+      box-shadow: 0 0.0625rem 1rem rgb(0 0 0 / 0.25);
+      opacity: 0;
+      scale: 0.9;
+      pointer-events: none;
+      transition:
+        opacity var(--hover-duration) var(--hover-ease),
+        scale var(--hover-duration) var(--hover-ease);
+      will-change: transform;
+      &.is-active {
+        opacity: 1;
+        scale: 1;
+      }
+    }
+
+    .intro-text_media {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      visibility: hidden;
+      &.is-active {
+        visibility: visible;
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .intro-text_highlight[data-intro-preview] {
+        cursor: none;
+      }
+    }
   }
 </style>
+
+<script>
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  document.querySelectorAll<HTMLElement>(".intro-text_wrap").forEach((wrap) => {
+    const preview = wrap.querySelector<HTMLElement>(".intro-text_preview");
+    if (!preview || !finePointer.matches) return;
+
+    const media = [...preview.querySelectorAll<HTMLImageElement | HTMLVideoElement>(".intro-text_media")];
+    const video = preview.querySelector<HTMLVideoElement>("video");
+    document.body.append(preview);
+
+    const preload = () => {
+      media.forEach((item) => {
+        if (item.getAttribute("src") || !item.dataset.src) return;
+        if (item instanceof HTMLVideoElement) item.preload = "auto";
+        item.src = item.dataset.src;
+        if (item instanceof HTMLImageElement) item.decode().catch(() => {});
+      });
+    };
+    const whenIdle = () =>
+      "requestIdleCallback" in window ? requestIdleCallback(preload, { timeout: 4000 }) : setTimeout(preload, 1500);
+    if (document.readyState === "complete") whenIdle();
+    else window.addEventListener("load", whenIdle, { once: true });
+
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    let frame = 0;
+    let active = false;
+
+    const place = () => {
+      preview.style.transform = `translate3d(${current.x}px, ${current.y}px, 0) translate(-50%, -50%)`;
+    };
+
+    const tick = () => {
+      const ease = reducedMotion.matches ? 1 : 0.16;
+      current.x += (target.x - current.x) * ease;
+      current.y += (target.y - current.y) * ease;
+      place();
+      const settled = Math.abs(target.x - current.x) < 0.1 && Math.abs(target.y - current.y) < 0.1;
+      frame = active || !settled ? requestAnimationFrame(tick) : 0;
+    };
+
+    const show = (name: string, x: number, y: number) => {
+      preload();
+      target.x = x;
+      target.y = y;
+      if (!active) {
+        current.x = target.x;
+        current.y = target.y;
+        place();
+      }
+      active = true;
+      media.forEach((item) => item.classList.toggle("is-active", item.dataset.introMedia === name));
+      if (name === "youtube") video?.play().catch(() => {});
+      else video?.pause();
+      preview.classList.add("is-active");
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    const hide = () => {
+      active = false;
+      preview.classList.remove("is-active");
+      video?.pause();
+    };
+
+    wrap.querySelectorAll<HTMLElement>("[data-intro-preview]").forEach((word) => {
+      const name = word.dataset.introPreview ?? "";
+      word.addEventListener("pointerenter", (event) => {
+        if (event.pointerType === "mouse") show(name, event.clientX, event.clientY);
+      });
+      word.addEventListener("pointermove", (event) => {
+        target.x = event.clientX;
+        target.y = event.clientY;
+      });
+      word.addEventListener("pointerleave", hide);
+    });
+    const pointer = { x: -1, y: -1 };
+    window.addEventListener(
+      "pointermove",
+      (event) => {
+        pointer.x = event.clientX;
+        pointer.y = event.clientY;
+      },
+      { passive: true },
+    );
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (pointer.x < 0) return;
+        const word = document.elementFromPoint(pointer.x, pointer.y)?.closest<HTMLElement>("[data-intro-preview]");
+        if (word && wrap.contains(word)) show(word.dataset.introPreview ?? "", pointer.x, pointer.y);
+        else if (active) hide();
+      },
+      { passive: true },
+    );
+  });
+</script>
